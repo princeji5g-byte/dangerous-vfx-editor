@@ -397,6 +397,114 @@ def render_text_layer(lines, cy, glow_col=(212, 175, 55), bg_scrim=0.0):
         dr.text((tx, ty), txt, font=fnt, fill=(*col, 255))
         cur_y += (bb[3]-bb[1]) + gap
     return np.array(img)
+
+# ------------------------------------------------------------------
+# 5. Anti-Template Non-Diagonal Transitions, 8 Color Worlds & 2.5D Depth
+# ------------------------------------------------------------------
+COLOR_WORLDS = {
+    "noir_blood":     {"sh": (8, 8, 10),    "hi": (236, 230, 220), "accent": (217, 30, 42),  "cool": (0.94, 0.92, 0.96), "contrast": 1.24, "crush": 14.0},
+    "cyber_acid":     {"sh": (5, 7, 11),    "hi": (255, 255, 255), "accent": (183, 255, 0),  "cool": (0.95, 1.04, 0.96), "contrast": 1.20, "crush": 10.0},
+    "arctic_steel":   {"sh": (10, 17, 26),  "hi": (240, 246, 252), "accent": (138, 216, 255),"cool": (0.88, 0.98, 1.12), "contrast": 1.14, "crush": 8.0},
+    "tokyo_neon":     {"sh": (11, 6, 20),   "hi": (0, 240, 255),   "accent": (255, 46, 147), "cool": (1.02, 0.90, 1.12), "contrast": 1.22, "crush": 12.0},
+    "desert_amber":   {"sh": (18, 11, 6),   "hi": (245, 214, 168), "accent": (255, 140, 36), "cool": (1.10, 0.98, 0.84), "contrast": 1.16, "crush": 10.0},
+    "emerald_velvet": {"sh": (6, 17, 12),   "hi": (216, 255, 233), "accent": (22, 224, 123), "cool": (0.88, 1.08, 0.96), "contrast": 1.18, "crush": 10.0},
+    "silver_gelatin": {"sh": (4, 4, 4),     "hi": (255, 255, 255), "accent": (168, 168, 168),"cool": (1.00, 1.00, 1.00), "contrast": 1.28, "crush": 14.0},
+    "obsidian_gold":  {"sh": (5, 5, 5),     "hi": (252, 226, 146), "accent": (212, 175, 55), "cool": (0.94, 0.98, 1.06), "contrast": 1.18, "crush": 10.0},
+}
+
+def color_world_grade(fr, world="arctic_steel"):
+    cfg = COLOR_WORLDS.get(world, COLOR_WORLDS["arctic_steel"])
+    x = (fr.astype(np.float32) - cfg["crush"]) * cfg["contrast"]
+    if world == "silver_gelatin":
+        g = cv2.cvtColor(np.clip(x, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+        return np.dstack([g, g, g]).astype(np.uint8)
+    tint = np.array(cfg["cool"], np.float32)[None, None, :]
+    lum = np.clip(np.mean(x, axis=2, keepdims=True) / 255.0, 0.0, 1.0)
+    sh_w = np.clip(1.0 - lum * 1.4, 0.0, 1.0)
+    x = x * (1.0 - 0.35 * sh_w) + (x * tint) * (0.35 * sh_w)
+    return np.clip(x, 0, 255).astype(np.uint8)
+
+def iris_portal_wipe(A, B, u, cx=W * 0.5, cy=H * 0.42, feather=85.0, rim_col=(138, 216, 255)):
+    """Circular lens/portal zoom-through reveal (zero diagonal blades!)."""
+    p = ease_exp_snap(u)
+    dist = np.hypot(xx - cx, yy - cy)
+    max_r = math.hypot(W, H) * 0.72
+    rad = p * max_r
+    mask = np.clip((rad - dist) / max(8.0, feather), 0.0, 1.0)[:, :, None]
+    out = A.astype(np.float32) * (1.0 - mask) + B.astype(np.float32) * mask
+    rim = np.exp(-(((dist - rad) / max(10.0, feather * 0.32)) ** 2))[:, :, None] * (1.0 - 0.6 * u)
+    return np.clip(out + rim * np.array(rim_col, np.float32)[None, None, :] * 0.9, 0, 255).astype(np.uint8)
+
+def film_burn_transition(A, B, u, col=(255, 118, 28)):
+    """Organic 35mm amber/crimson light-leak flash melting A into B at u=0.50."""
+    base = A if u < 0.50 else B
+    leak_x = W * (1.25 - u * 1.50)
+    leak_y = H * (0.35 + 0.30 * math.sin(u * math.pi))
+    glow = np.exp(-(((xx - leak_x) / 420.0) ** 2 + ((yy - leak_y) / 680.0) ** 2))
+    env = math.sin(max(0.0, min(1.0, u)) * math.pi) ** 1.3
+    fl = (glow * env * 1.25)[:, :, None] * np.array(col, np.float32)[None, None, :]
+    b = base.astype(np.float32) / 255.0
+    t = np.clip(fl / 255.0, 0.0, 1.0)
+    return np.clip((1.0 - (1.0 - b) * (1.0 - t)) * 255.0, 0, 255).astype(np.uint8)
+
+def liquid_warp(fr, amp=18.0, freq=0.022, phase=0.0):
+    """Smooth optical heat-haze / liquid ripple displacement."""
+    if amp <= 0.3:
+        return fr
+    map_x = (xx + np.sin(yy * freq + phase) * amp).astype(np.float32)
+    map_y = (yy + np.cos(xx * freq * 0.8 + phase * 1.1) * amp * 0.7).astype(np.float32)
+    return cv2.remap(fr, map_x, map_y, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+
+def split_door_wipe(A, B, u, vertical=True, edge_col=(255, 255, 255)):
+    """Clean editorial sliding gate opening outward from center."""
+    p = ease_exp_snap(u)
+    out = B.astype(np.float32).copy()
+    if vertical:
+        half = W // 2
+        off = int(p * (half + 20))
+        if half - off > 0:
+            out[:, :half - off] = A[:, off:half]
+            out[:, half + off:] = A[:, half:W - off]
+            for xline in (half - off, half + off):
+                if 0 <= xline < W:
+                    out[:, max(0, xline - 2):min(W, xline + 2)] = np.array(edge_col, np.float32)
+    else:
+        half = H // 2
+        off = int(p * (half + 20))
+        if half - off > 0:
+            out[:half - off, :] = A[off:half, :]
+            out[half + off:, :] = A[half:H - off, :]
+            for yline in (half - off, half + off):
+                if 0 <= yline < H:
+                    out[max(0, yline - 2):min(H, yline + 2), :] = np.array(edge_col, np.float32)
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+def step_print_echo(history_frames, decay=0.58):
+    """Wong Kar-wai shutter-echo trail from rolling history buffer (newest last)."""
+    acc = history_frames[-1].astype(np.float32) / 255.0
+    w = decay
+    for prev in reversed(history_frames[:-1]):
+        p = (prev.astype(np.float32) / 255.0) * w
+        acc = 1.0 - (1.0 - acc) * (1.0 - p)
+        w *= decay
+    return np.clip(acc * 255.0, 0, 255).astype(np.uint8)
+
+def multi_plane_dolly(bg_rgb, cut_rgba, u, bass=0.0, text_rgba=None, rim_col=(240, 246, 252), rim_strength=0.28):
+    """2.5D alive-motion rig: BG pans slower & zooms deeper, giant text sits BETWEEN BG & foreground cutout!"""
+    bg_z = 1.04 + u * 0.14 + bass * 0.03
+    nw, nh = int(W * bg_z), int(H * bg_z)
+    b_r = cv2.resize(cv2.GaussianBlur(bg_rgb, (19, 19), 5.5), (nw, nh), interpolation=cv2.INTER_LINEAR)
+    bx0 = int(np.clip((nw - W) * (0.5 - (u - 0.5) * 0.14), 0, nw - W))
+    by0 = int(np.clip((nh - H) * 0.5, 0, nh - H))
+    canvas = b_r[by0:by0 + H, bx0:bx0 + W].copy()
+    if text_rgba is not None:
+        tx_shift = int((u - 0.5) * -90)
+        t_ov = np.roll(text_rgba, tx_shift, axis=1)
+        ta = t_ov[:, :, 3:4].astype(np.float32) / 255.0
+        canvas = np.clip(canvas.astype(np.float32) * (1.0 - ta) + t_ov[:, :, :3].astype(np.float32) * ta, 0, 255).astype(np.uint8)
+    fg_cx = W * 0.5 + (u - 0.5) * 58
+    fg_sc = 1.14 + u * 0.06 + bass * 0.025
+    return anchor_cut(canvas, cut_rgba, fg_cx, H, scale=fg_sc, rim_col=rim_col, rim_strength=rim_strength)
 ```
 
 ---

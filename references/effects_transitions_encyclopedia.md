@@ -234,3 +234,60 @@ Exhaustive step-by-step field manual. Every entry lists: **Exact Names**, **When
 
 ### 38. Subtle Slow Push / Pull Ending Fade
 - **Technique:** Final `1.0–1.3s`: gentle zoom `1.02 → 1.08` + smooth luminance fade `1.0 → 0.0` locked directly to FFmpeg `afade=t=out:d=1.3`.
+
+---
+
+## G. Non-Diagonal, Organic & "Alive-Motion" Techniques (Anti-Template Set)
+
+### 39. Iris / Circular Portal Wipe (`Zoom-Through Lens` / `Aperture Reveal`)
+- **When / Where:** One-take morphs, luxury architecture, travel, portal reveals (`Archetype A / D`) — zero harsh blade lines!
+- **Timing:** `8–15` frames @ `30 fps` (`0.26–0.50s`).
+- **How to Apply (AE / Resolve):** Animate circular Mask Expansion (`0 → 2200px`, `Feather 40–120px`) centered on a focal point (eye, car headlight, phone lens, logo core). Simultaneously zoom outgoing Shot A around that exact point (`1.0 → 1.65`) so the camera flies *into* the portal!
+- **Python Params:** `iris_portal_wipe(A, B, u, cx=W*0.5, cy=H*0.42, feather=85.0)`.
+- **Best Combo:** Low-pass air whoosh + radial zoom blur + subtle cyan/amber rim halo on expanding circle edge.
+
+### 40. Text-Knockout Zoom-Through (`Typography Window Reveal`)
+- **When / Where:** Opening hooks for brands, cities, apps, chapters (`Archetype B / D`).
+- **How to Apply (AE):** Place giant bold word (`SCALE 100%`) as Track Matte (`Alpha Matte`) over incoming Shot B. Zoom text exponentially (`100% → 2800%`) so the camera literally flies straight *through* the letter `"O"` or `"A"` into full-screen Shot B!
+- **Python Params:** Pre-render crisp white mask of oversized bold letter centered on a solid stroke stem → `scale = 1.0 + (u ** 3.2) * 18.0`.
+
+### 41. Behind-Subject Depth Typography (`3-Layer Magazine Sandwich`)
+- **When / Where:** Creator intros, fashion edits, Nike/Apple-style promos (`Archetype B`) — instantly breaks the "flat photo + caption on top" template look!
+- **Layer Order (Bottom → Top):** `1. Graded BG plate` → `2. Giant display word (slide X or scale breathe)` → `3. Atmospheric fog/light-leak (opacity 0.18)` → `4. Foreground subject cutout (anchor_cut)`.
+- **Python Params:** `behind_subject_text(bg, cut, rgba_text, dx_text, scale_cut, rim_col, rim_strength)`.
+- **Mistake:** Covering `> 70%` of the word behind a wide torso so it becomes illegible — position headline across `y = 26–44%` (around upper shoulders/hairline).
+
+### 42. Wong Kar-wai Step-Print Ghost Trail (`Echo Shutter` / `Dream Smear`)
+- **When / Where:** Moody night drives, analog thrillers, emotional music bridges (`Archetype C`) — creates fluid *cinema motion* instead of crisp frozen stills!
+- **How to Apply (AE):** `Posterize Time (8–12 fps)` + `Echo` (`Number of Echoes: 4–6`, `Decay: 0.62`, `Operator: Screen` or `Composite in Back`, time offset `-0.04s`).
+- **Python Params:** `step_print_echo(frames_buf, decay=0.60)` keeping a rolling 4-frame history buffer!
+- **Best Combo:** `desert_amber` or `tokyo_neon` palette + subtle film grain + reverb tail swell.
+
+### 43. Organic Film Burn / Light-Leak Transition (`35mm Flash Melt`)
+- **When / Where:** Lifestyle, travel, documentary thrillers, retro/disco edits (`Archetype C`). Replaces digital glitch flashes with *warm analog cinema*!
+- **How to Apply (AE / Resolve):** Screen-blend a sweeping amber/crimson radial leak off-frame left/right (`peak opacity 0.85–1.0` at `u = 0.50`) while hard-cutting `A → B` right under the brightest bloom frame!
+- **Python Params:** `film_burn_transition(A, B, u, col=(255, 118, 28))`.
+
+### 44. Liquid Displacement / Heat-Haze Warp (`Ripple Morph`)
+- **When / Where:** Dream sequences, desert/fire heat, underwater transitions, acid-chrome bass wobbles (`Archetype C / D`).
+- **How to Apply (AE):** `Turbulent Displace` (`Amount 0 → 85 → 0`, `Size 60–110`) synced strictly to `u = sin(π * progress)` across `8–12` frames.
+- **Python Params:** `liquid_warp(fr, amp=18.0, freq=0.025, phase=t*8.0)` using `cv2.remap` sinusoidal coordinate displacement!
+- **Mistake:** High frequency (`> 0.08`) looks like broken static instead of lush liquid optics.
+
+### 45. Split-Door Sliding Gate (`Center Shutter Open / Close`)
+- **When / Where:** Reveal moments in architectural, editorial, luxury SaaS, and trailer edits (`Archetype B / E`).
+- **How to Apply:** Cut Shot A down the vertical center (`x = W/2`, OR horizontal `y = H/2`). Slide Left half `-W/2` and Right half `+W/2` with `ease_exp_snap`, revealing Shot B zooming softly forward (`1.12 → 1.0`) behind a thin `2px` specular center line!
+- **Python Params:** `split_door_wipe(A, B, u, vertical=True, edge_col=(255, 255, 255))`.
+
+### 46. Match-Cut Silhouette Morph (`High-Contrast Shape Bridge`)
+- **When / Where:** Classy prestige edits connecting two unrelated subjects sharing a similar shape (e.g., round headlight → moon; head silhouette → mountain peak).
+- **How to Apply:** Push Shot A contrast into clean dark silhouette over bright sky (`0.25s`), align center mass `(cx, cy)` identically with Shot B's shape, cross-fade `4` frames directly under a directional motion pulse.
+
+### 47. Paper-Rip / Grunge Tear Matte (`Mixed-Media Collage Wipe`)
+- **When / Where:** Streetwear, Brazilian Funk / hype promos, agency case studies (`Archetype B / E`).
+- **How to Apply:** Build a jagged Perlin/sinusoidal noise edge mask (`edge_jitter = 32px`), offset a `10px` bright paper-fiber white strip along the tear seam, and animate vertically/horizontally over `5–8` frames (`stepped 12 fps` tactile feel!).
+
+### 48. 2.5D Multi-Plane Depth Dolly (`Alive Still-to-Cinema Rig`)
+- **When / Where:** **Mandatory baseline whenever using still photographs!** Turns flat photos into moving 3D cinema shots!
+- **How to Apply (AE 3D Camera / Python):** Separate `BG (Z=800, blur 14–22px, scale 1.0→1.18, pan -1.4×)` → `Mid particles/fog/text (Z=400, drift +0.4×)` → `Hero cutout (Z=150, scale 1.0→1.06, pan +0.8×)` → `FG blurred light-leak/bokeh (Z=0, pan +2.2×)`.
+- **Mistake:** Moving BG and FG at the same speed/direction (flattens back into a dead slideshow!).

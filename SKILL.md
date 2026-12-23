@@ -1,106 +1,78 @@
 ---
 name: dangerous-vfx-editor
 description: >-
-  Elite high-impact Reels, Stories, Shorts, and promo video editing engine built from analyzing 117 real VFX/editing videos across 10 pro disciplines plus all battle-tested production lessons (narrative couple montage, photoreal music beat-drop reel, and dark-luxury promo Story).
-  Covers diagonal blade slashes, 4-quadrant X-shatter splits, pixel-melt datamosh, diagonal RGB glitch, haunted eye flash & 1-frame invert hits, counter-scrolling diagonal face matrices, 3D-perspective floating UI/photo slabs, velocity ramping, dark-luxury obsidian/gold/teal color grading, 9:16 safe cropping & limb-safe cutout rules, aggressive phonk/808 audio selection & mastering, and parallel AI asset orchestration (built-in image-generator + Gemini Web + ChatGPT Web + headless Chrome CDP + yt-dlp + rembg).
-  Use whenever asked for a dangerous edit, haunted/dark/phonk reel, aggressive transition promo, Instagram/WhatsApp Story ad, music-synced beat edit, or multi-layer photoreal VFX montage.
+  Anti-template high-impact Reels, Stories, Shorts, and promo video editing engine built from analyzing 117 real VFX/editing videos across 10 pro disciplines plus production post-mortems.
+  Enforces a unique Creative DNA per video across 8 audio worlds (never repeating the same song), 8 color grading worlds (never defaulting to obsidian/gold/cyan), 6 distinct editing archetypes (one-take portal morph, editorial depth typography, analog thriller, geometric shape portal, split-reality dual timeline, or phonk blade), 48 named VFX/transitions (both non-diagonal organic & aggressive blade/glitch sets), 12 cropping styles & 9:16 safe zones, 2.5D multi-plane alive-motion depth, and parallel AI orchestration (image-generator + Gemini Web + ChatGPT Web + headless Chrome CDP + yt-dlp + rembg).
+  Use whenever asked for a cinematic, dangerous, dark, phonk, editorial, thriller, promo, Instagram/WhatsApp Story, music-synced beat edit, or multi-layer photoreal VFX reel. (For calm YPP-compliant Hindi documentary Shorts/long-form, use hybrid-gpu-video-studio instead.)
 ---
 
-# Dangerous VFX Editor (Dark Luxury · Phonk · Haunted Cinema)
+# Dangerous VFX Editor v2.0 (Anti-Template Creative Director)
 
-Production engineering playbook synthesized from **117 indexed VFX/editing videos** across 10 categories ([80_plus_video_catalog.md](./references/80_plus_video_catalog.md)), technical AE/Resolve breakdowns, and **59 turns of real production feedback** ([ai_pipeline_and_lessons.md](./references/ai_pipeline_and_lessons.md)).
+Production engineering playbook synthesized from **117 indexed VFX/editing videos** ([80_plus_video_catalog.md](./references/80_plus_video_catalog.md)), technical AE/Resolve breakdowns, and real production post-mortems ([ai_pipeline_and_lessons.md](./references/ai_pipeline_and_lessons.md)).
 
 ## Routing: When to Use This Skill
-- **Use `dangerous-vfx-editor`:** Dark phonk edits, aggressive promo/Story reels (`9:16`), music beat-drop edits, haunted/scary/glitch reels, SaaS/portfolio/agency trailer intros, multi-layer face-transition montages.
+- **Use `dangerous-vfx-editor`:** Cinematic promo/Story reels (`9:16`), music beat-drop edits, editorial brand intros, analog thrillers, dark phonk / Brazilian funk / drill / synthwave / DnB edits, multi-layer photoreal VFX montages.
 - **Use a documentary/explainer workflow instead:** Calm YPP-safe Hindi/English documentary Shorts (`45–55s`), `16:9` long-form documentaries (`6–12 min`), or news/history explainers with voiceover captions.
+
+## LAW #0 — ANTI-TEMPLATE CREATIVE DNA (MANDATORY BEFORE ANY EDIT!)
+> **NEVER make two videos look or sound like the same template!** Every project **MUST** create `<project-name>/src/CREATIVE_DNA.json` ([creative_variety_engine.md](./references/creative_variety_engine.md)) **before** downloading audio or writing render code, choosing a **fresh, non-repeating** combination across **7 independent axes**:
+1. **Fresh Audio World & Track** — Pick from **8 genres** (Drift Phonk, Brazilian Funk/Montagem, Dark Trap/UK Drill, Cyberpunk Industrial, Orchestral Hybrid Trailer, Moody Night-Drive R&B/Synth, Classic Disco/Rock Flip, High-Speed DnB). **NEVER hardcode or repeat the previous video's song!** Search a brand-new `(No Copyright)` / topic-matched track via `yt-dlp`.
+2. **Fresh Color Grading World** — Pick from **8 palettes** (`noir_blood`, `cyber_acid`, `arctic_steel`, `tokyo_neon`, `desert_amber`, `emerald_velvet`, `silver_gelatin`, or `obsidian_gold` max 1 in 8!).
+3. **Fresh Editing Archetype** — Pick 1 of **6 structurally different timelines** (*A: Continuous One-Take Morph*, *B: Kinetic Editorial Magazine + Behind-Subject Depth Type*, *C: Analog Found-Footage Thriller*, *D: Geometric Portal & Shape Engine*, *E: Split-Reality Dual Timeline*, *F: Aggressive Phonk Blade & Shatter — ONLY when user asks for blade/phonk/haunted!*).
+4. **3–4 Primary Transitions Max** — Match the archetype (**do NOT dump diagonal slash + X-shatter + matrix into every video!**). Rotate in organic/non-diagonal tools: `iris_portal_wipe`, `film_burn_transition`, `liquid_warp`, `split_door_wipe`, `step_print_echo`, `behind_subject_text`, `paper-rip tear`.
+5. **Alive-Motion Rule (Kill the "Static Photo in Template" Look)** — Prefer real video/motion clips first. Whenever using stills, EVERY shot MUST run **2.5D multi-plane depth separation** (`bg` blur/slower/opposite pan + `mid` fog/particles/giant text + `fg` cutout/faster + `optic` flare/inertia). Never drop flat photos inside repeated borders!
+6. **Typography Personality** — Pick 1 of 6 (`brutalist_wide`, `editorial_serif`, `mono_terminal`, `hollow_outline`, `behind_subject`, `pure_cinema`).
+7. **100% Topic-Specific B-Roll** — Generate/source fresh metaphors native to THIS subject only (tech/UI = real scrolling screens & workspace; sports = sweat/chalk/rim-light; travel = golden-hour skies & analog burns). **Never recycle unrelated storm horses, dragons, or floating sky eyes across projects!**
 
 ## Hardware & Output Defaults (Cross-Platform)
 - **Specs:** Mid-range laptop baseline (`6C/12T` CPU, `8 GB` RAM), Python `3.12` (`cv2`, `numpy`, `scipy`, `PIL`, `rembg`, `websockets`), FFmpeg `9.0.1`, Chrome/Edge.
-- **Project Location:** Always store user projects in `<WORKSPACE>/<project-name>\` with `src\`, `assets\`, `cutouts\`, `bgs\`, `qa\`.
-- **Never Permanently Delete:** Move discarded user files to the OS Recycle Bin / Trash / Trash — never force-delete user assets.
-- **Encode Master (`9:16` vertical Story/Reel):**
-  - `1080×1920`, `30 fps` CFR (`-r 30 -video_track_timescale 15360`), `libx264 -preset veryfast -crf 17 -pix_fmt yuv420p` (or `h264_amf` when encoding pure FFmpeg passes).
-  - Audio: `aac -b:a 192k`, `48000 Hz` stereo, `-movflags +faststart`.
-  - Story duration sweet spot: **`28–34s`** (fits WhatsApp Status `≤30s`, IG Story, FB Story, Shorts); music reels max **`58s`** for Shorts.
-- **Render Speed Rule:** Keep lazy image sequence cache (`max 90` frames) keyed by **full absolute file path** (`seq_list[idx]`), never truncated prefixes. Expect `~0.4–0.6 s/frame` CPU (`~5–9 min` for `900–1,020` frames).
+- **Project Location:** Always store user projects in `<WORKSPACE>/<project-name>\` (`src\`, `assets\`, `cutouts\`, `bgs\`, `qa\`).
+- **Never Permanently Delete:** Move discarded files to OS Recycle Bin / Trash (`SendToRecycleBin`), never force-delete.
+- **Encode Master (`9:16` vertical Story/Reel):** `1080×1920`, `30 fps` CFR (`-r 30 -video_track_timescale 15360`), `libx264 -preset veryfast -crf 17 -pix_fmt yuv420p`, `aac -b:a 192k 48000 Hz stereo -movflags +faststart`. Story sweet spot `24–34s`; music reels max `58s`.
+- **Sequence Cache Safety:** Always key lazy image-sequence caches by **full absolute file path** (`seq_list[idx]`), never truncated prefixes.
 
-## 12 Non-Negotiable Quality Laws (Learned From Real Failures)
-1. **ZERO Cheap Templates:** Never draw L-bracket HUD ticks, thin diagonal split divider bars, white-border Polaroid cover-flow cards, diamond cutouts, or hard gold-bordered eye-band boxes ("range bars"). Use full-bleed motion, lighting-matched shallow-DOF cutouts, razor laser-blade slashes, and 3D-perspective angled slabs (`4px` metallic rim).
-2. **100% Locked Real Face & Zero Synthetic Expressions:** When editing a real person, keep their exact real face constant across every scene. Never warp/synthesize expressions, never paste mismatched heads, and never switch styles (e.g., cartoon/sketch) unless explicitly requested.
-3. **ZERO Chopped or Floating Limbs:** Before using a `rembg` cutout, visually verify `CUTOUTS_QA.jpg`. If hands/legs are clipped off a railing/furniture (`R07` balcony) or face alpha is translucent on dark BG (`R12` banquet), **retire the cutout** and use the **FULL photo** instead.
-4. **Never Stack Two Faces Center-On-Center:** Never place a foreground person cutout directly over a background photo that also contains a person's face (`R09` behind `C02` = double-head defect). Use **faceless** B-roll (`B01–B07`, storm stallion, fire dragon) behind cutouts.
-5. **1:1 Aspect Ratio Always:** Never stretch crops non-uniformly (e.g., `R08[430:1110]` stretched to `1080×1920` turned burning eyes into fuzzy forehead). Composite crops at `1:1` aspect ratio centered on exact anatomical coordinates (irises, jawline, shoulders).
-6. **Real Painted/Photo Backgrounds Only:** Never fake ocean lines, bokeh blocks, sunbursts, noise fire, or HTML-looking rectangles behind real subjects. Use AI-generated 2K plates or real photographed plates matched to subject depth-of-field (`GaussianBlur 21–27px`).
-7. **Eliminate Corner Watermarks & Bad AI Text:** Always crop bottom-right **`15%` (`trim_br=0.15`)** on Gemini Web images to remove sparkles. Never reuse AI-generated video clips that contain garbled typography (`"GarbledBrand"`, `"BrokenCTA"`).
-8. **Respect Story Meaning & Tone:** Match imagery to living/emotional intent (never use funeral-pyre bonfire imagery for a living soldier). Match typography/palette to brand identity (`index.html` gold `#D4AF37` + obsidian `#050505` + cyan `#00D4FF`).
-9. **Verify Font Glyphs Before Rendering:** Never assume `Impact.ttf` or `Orbitron.ttf` contain `₹`, `→`, or emojis (missing glyphs render as `□` or blank). Render `RS.1K+ | RS.5K+ | RS.50K+` and `TO` (or verify inside `--preview` contact sheet).
-10. **Audio Must Hit Hard & Stay Unmuted:** For business/promo Stories, prioritize **No-Copyright aggressive dark phonk** (e.g., `Sombra Cae`, ratio `subbass/rms >= 0.75`, silence-to-drop contrast) mastered to **`-13.5 LUFS`, `TP -1.0 dBTP`**. Always build a `30 fps` per-frame `bass_30` envelope so shakes, zooms, glows, and glitches breathe directly with the 808.
-11. **Zero Subtitles Unless Requested:** Keep music/cinema reels subtitle-free; use sparse `1–3` word kinetic Orbitron impact labels only on commercial/promo Stories.
-12. **Mandatory Pre-QA + Boundary Test + Post-MP4 Visual QA:**
-    - Run `--preview` (`22–24` frame sheet spanning EVERY act/text/crop) and inspect via `read_file`.
-    - Run `--check` across ALL exact transition boundary frames (`u=0.0` catches `cv2.resize(..., (0,0))` crashes).
-    - After final render, run `ffprobe` (`nb_read_frames`, `duration`, `pix_fmt`, audio rate) + extract a **24-frame sheet straight from the rendered MP4** and inspect via `read_file` before delivering.
+## 12 Quality Laws (Learned From Real Failures)
+1. **ZERO Cheap Templates:** No L-bracket HUD ticks, no white Polaroid cover-flow cards, no diamond masks, no hard gold eye-band boxes ("range bars"), no recycled transition packs.
+2. **100% Locked Real Face & Zero Synthetic Expressions:** Keep real faces constant; never warp expressions, paste mismatched heads, or switch to sketch/cartoon unless asked.
+3. **ZERO Chopped or Floating Limbs:** Visually audit `CUTOUTS_QA.jpg` on dark BG. Retire any cutout with clipped hands/legs or translucent face alpha — use the **full photo** instead.
+4. **Never Stack Two Faces Center-On-Center:** Never place a foreground cutout over a background photo containing a face. Pair cutouts strictly with **faceless** depth-blurred plates.
+5. **1:1 Aspect Ratio Always:** Never stretch crops non-uniformly (`fit_cover` only). Align sky double-exposures at exact `1:1` native scale on iris coordinates.
+6. **Real Painted/Photo/Video Backgrounds Only:** Never fake ocean lines, bokeh blocks, sunbursts, noise fire, or HTML-looking boxes behind real subjects.
+7. **Eliminate Corner Watermarks & Bad AI Text:** Always crop `trim_br=0.15` on Gemini Web images. Skip AI video clips with garbled typography.
+8. **Respect Story Meaning & Tone:** Never use funeral/pyre/death motifs for living subjects; match palette & typography strictly to topic mood.
+9. **Verify Font Glyphs Before Rendering:** Avoid blind `₹` / `→` / emoji glyphs in `Impact`/`Orbitron` (`RS.1K+`, `TO`); inspect every rendered line in `--preview`.
+10. **Unique, Unmuted, Mastered Audio:** Pick a **new track** per project (`subbass/rms` matched to genre; no-copyright for commercial Stories), master `-13.5 LUFS`, `TP -1.0 dBTP`, build per-frame `bass_30` array.
+11. **Zero Subtitles Unless Requested:** Use sparse kinetic/behind-subject titles only on commercial/editorial promos; `pure_cinema` = zero text on music reels.
+12. **Mandatory Pre-QA + Boundary Check + Post-MP4 Visual QA:** Run `--preview` (`22–24` tiles) -> inspect via `read_file`; run `--check` across every exact cut boundary frame (`u=0.0`); verify final MP4 via `ffprobe -count_frames` + extract **24-frame sheet straight from the final MP4** and inspect via `read_file`.
 
-## 10-Discipline VFX Architecture (Synthesized From 117 Videos)
+## 48 Named Effects, VFX & Transitions (Quick Index)
+Full AE / CapCut / Resolve / Premiere / Python step-by-step recipes: **[effects_transitions_encyclopedia.md](./references/effects_transitions_encyclopedia.md)**
 
-| # | Discipline | Core Pro Technique | Exact Code Function ([vfx_numpy_cookbook.md](./references/vfx_numpy_cookbook.md)) |
-|---|---|---|---|
-| 1 | **Diagonal Blade / Time-Slice** | `±34°` exponential-snap wipe (`2–4` frames) + glowing blade seam + aligned directional blur | `diagonal_slash_wipe`, `directional_angle_blur` |
-| 2 | **4-Quadrant Shatter** | Crossing `X` scissor masks blasting 4 shards outward with blazing core flash + radial zoom blur | `x_shatter_split` |
-| 3 | **Velocity Ramping & Recoil** | `0.22–0.28×` slow-mo tension → `4×` exponential snap into beat (`p = 1 - (1-u)^4`) + `bass^1.8` high-freq recoil shake | `velocity_ramp`, `ease_exp_snap`, `shake_xy` |
-| 4 | **Haunted / Horror Dark Hits** | 1–2 frame high-contrast inverted flash (never muddy midtones), targeted iris eye glow (`0.18–0.85`), CRT scanlines | `haunted_invert_flash`, `haunted_eye_flash`, `SCANLINES` |
-| 5 | **Datamosh / RGB / CRT Glitch** | Horizontal strip shear dragging outgoing pixels into incoming frame + diagonal R/B offset + random row slices | `pixel_melt_datamosh`, `diagonal_rgb_glitch` |
-| 6 | **Rotoscoping, Cutouts & Rim Match** | `rembg` (`u2netp.onnx` `4.36 MB`, never `168 MB` timeout) + threshold alpha cleanup + drop shadow + lighting-matched rim (`0.22–0.28` indoors, `0.48–0.62` fire/storm) | `load_cut`, `anchor_cut` |
-| 7 | **Cropping, Framing & 9:16 Safe Zones** | Center axis eyes at `25–35%` top (`y≈480–670` on `1920`), `10–15%` headroom, avoid bottom `20–25%` UI zone for critical text/CTA, `1:1` aspect sky double-exposures | `fit_cover`, `render_sky_eyes_balcony` |
-| 8 | **3D Slabs & Multi-Lane Matrices** | Perspective-warped floating UI/photo slabs (`4px` gold/cyan metallic border) + 3- & 4-lane counter-scrolling `±28°` diagonal face ribbons | `place_slab_3d`, `diagonal_ribbon_matrix`, `kaleidoscope_4way` |
-| 9 | **Dark-Luxury Color & Analog Polish** | Obsidian crushed blacks (`crush=8–18`), cool teal shadow lift / warm gold highlights, shadow-floor mono flash (`clip(..., 8, 255)`), anamorphic flare, fine half-res film grain, radial vignette | `grade_imperial`, `mono_chrome_hit`, `add_anamorphic_flare` |
-| 10 | **Sound Design & B-P-T Drop Sync** | **Buildup** (vacuum/riser, `3–5` frame pre-lap) → **Peak** (sharp transient + mono sub `<100 Hz` + visual X-shatter) → **Tail** (decay/fade `1.3s`); `loudnorm=-13.5 LUFS` | `master_audio_and_beats` |
-
-## The Proven 6-Act "Dangerous Edit" Timeline Blueprint
-1. **ACT 0 — Hook (`0–12%`):** High-energy motion plate (stallion/storm/hero shot) → `+34°` slash → brand/subject reveal → monster/energy teaser.
-2. **ACT 1 — Vacuum #1 Suspense (`12–20%`):** Audio bass drops near `0.00–0.05` → slow-mo tension lock (sunglasses turn / macro eyes) → growing molten **diagonal laser crack** + CRT scanlines.
-3. **ACT 2 — Nuclear Drop #1 (`20–39%`):** **4-quadrant X-shatter + 1–2f invert flash + datamosh** → rapid kick-synced diagonal blade & cutout morph cuts alternating `+34°` / `-34°`.
-4. **ACT 3 — Hero Showcase / 3D Slabs (`39–56%`):** Perspective-warped 3D UI/movie-still slabs gliding over blurred energy plates → full-bleed anchor shot (banquet / sky double-exposure eyes).
-5. **ACT 4 — Matrix Escalation (`56–70%`):** 3-lane (`+28°`) counter-scrolling diagonal face matrix → optional Vacuum #2 twin X-laser charge.
-6. **ACT 5/6 — Peak Drop #2 & Finale (`70–100%`):** Cyan/gold **X-shatter** → 4-way kaleidoscope → 4-lane (`-28°`) shutter matrix → half-beat blitz → clean CTA/poster lock + `1.3s` audio/visual fade.
-
-## Multi-Tool AI Orchestration Quick Guide (Full Details: [ai_pipeline_and_lessons.md](./references/ai_pipeline_and_lessons.md))
-- **Built-in `image-generator`:** Primary tool for **face-locked hero stills** (always pass user reference photo + photoreal ARRI/DSLR prompt; retry transient `HTTP 503`; stop on `HTTP 429` quota cooldown and route B-roll elsewhere).
-- **Gemini Web (`browser` subagent):** Use strictly for **text-to-image faceless 2K B-roll** (`setInputFiles` is blocked on auth hosts!). Download full-res via `https://lh3.googleusercontent.com/...=d?authuser=<N>` or `=s0-d?authuser=<N>` when Download button fails to persist; always apply `trim_br=0.15`.
-- **ChatGPT Web (`browser` subagent):** Parallel faceless B-roll generator & fallback when Gemini or built-in hits quota; verify login state before dispatching (Free tier has daily cap).
-- **Headless Chrome CDP (`websockets`):** Capture real pixel-crisp `1080×1920` mobile (`540×960 @ DPR 2`) and `1440×900` desktop website screenshots straight from local HTML/live URLs.
-- **`yt-dlp`:** Use default `visionos` fallback when `403` / `Only images` hits; always prefer `(No Copyright)` phonk/trailer tracks for commercial Stories.
-- **`rembg` (`u2netp`):** Fast `4.36 MB` cutout model (`17s` for 10 photos); visually QA every cutout before compositing.
-
-## Complete Named Effects, VFX & Transitions Index (38 Techniques)
-Full step-by-step AE / CapCut / Resolve / Python recipes, frame counts, stacking combos & mistakes: **[effects_transitions_encyclopedia.md](./references/effects_transitions_encyclopedia.md)**
-
-- **Slash / Wipe / Shatter (1–7):** `Diagonal Blade Slash Wipe`, `4-Quadrant X-Shatter Split`, `Diagonal Laser Crack Charge`, `Dual Diagonal Split Showcase`, `Match-Cut Whip Pan`, `Luma / Sky Double-Exposure Wipe`, `Hard Beat Cut / Strobe Cut`
+- **Slash / Wipe / Shatter (1–7):** `Diagonal Blade Slash Wipe`, `4-Quadrant X-Shatter Split`, `Diagonal Laser Crack Charge`, `Dual Diagonal Split Showcase`, `Match-Cut Whip Pan`, `Luma / Sky Double-Exposure Wipe`, `Hard Beat / Strobe Cut`
 - **Velocity / Time / Camera (8–14):** `Velocity Speed Ramp`, `Bass-Driven Zoom Pump`, `Damped Recoil Shake`, `4-Tap Radial Zoom Blur`, `Directional Angle Motion Blur`, `Dutch-Angle Snap Roll`, `Frame-Sequence Turnaround Scrub`
-- **Haunted / Horror / Flash (15–18):** `1-Frame Haunted Invert Flash`, `Targeted Haunted Eye Flash`, `Warm/Cool Silver-Mono Impact Flash` (shadow floor `8–10`), `Glitch Flicker & Posterize Stutter`
-- **Datamosh / Glitch / CRT (19–22):** `Pixel-Melt Datamosh`, `Diagonal RGB Split / Chromatic Aberration`, `Horizontal CRT Slice Roll`, `CRT Scanline Overlay`
-- **Cutout / Depth / Matrices (23–28):** `Shallow-DOF Parallax Cutout Anchor`, `3-Lane Counter-Scrolling Diagonal Face Matrix (+28°)`, `4-Lane Hyper-Shutter Diagonal Matrix (-28°)`, `4-Way Mirror Kaleidoscope`, `Floating 3D-Perspective UI/Movie-Still Slab`, `Dual Vertical Filmstrip Border Frame`
-- **Color / Light / Typography / Audio (29–38):** `Obsidian / Teal / Champagne-Gold Grade`, `Analog Highlight Halation & Deep Glow`, `Anamorphic Horizontal Lens Flare Sweep`, `Depth Bokeh Snow / Fire Embers`, `Half-Res 35mm Film Grain + Vignette`, `Glowing Transparent Brand Logo Reveal`, `Kinetic Anti-Aliased Orbitron/Syne Typography + Scrim`, `Pre-Lap Audio Riser + Vacuum Drop Combo`, `Shadow-Preserving Screen Double Exposure`, `Subtle Slow Push/Pull Ending Fade`
+- **Haunted / Horror / Flash (15–18):** `1-Frame Haunted Invert Flash`, `Targeted Haunted Eye Flash`, `Warm/Cool Silver-Mono Impact Flash`, `Glitch Flicker & Posterize Stutter`
+- **Datamosh / Glitch / CRT (19–22):** `Pixel-Melt Datamosh`, `Diagonal RGB Split`, `Horizontal CRT Slice Roll`, `CRT Scanline Overlay`
+- **Cutout / Depth / Matrices (23–28):** `Shallow-DOF Parallax Cutout Anchor`, `3-Lane Diagonal Face Matrix (+28°)`, `4-Lane Hyper-Shutter Matrix (-28°)`, `4-Way Mirror Kaleidoscope`, `Floating 3D-Perspective UI/Photo Slab`, `Dual Vertical Filmstrip Frame`
+- **Color / Light / Typography / Audio (29–38):** `Obsidian/Teal/Gold Grade`, `Analog Highlight Halation`, `Anamorphic Lens Flare`, `Depth Bokeh Snow/Embers`, `Half-Res 35mm Film Grain + Vignette`, `Glowing Brand Logo Reveal`, `Kinetic Orbitron/Syne Typography + Scrim`, `Pre-Lap Audio Riser + Vacuum Drop`, `Shadow-Preserving Screen Double Exposure`, `Slow Push/Pull Ending Fade`
+- **Non-Diagonal / Organic / Alive-Motion (39–48 — USE TO BREAK TEMPLATES!):** `Iris / Circular Portal Wipe`, `Text-Knockout Zoom-Through`, `Behind-Subject Depth Typography`, `Wong Kar-wai Step-Print Ghost Trail`, `Organic Film Burn / Light-Leak Transition`, `Liquid Displacement / Heat-Haze Warp`, `Split-Door Sliding Gate`, `Match-Cut Silhouette Morph`, `Paper-Rip / Grunge Tear Wipe`, `2.5D Multi-Plane Depth Dolly`
 
 ## 12 Cropping, Framing & Masking Styles (Quick Index)
 Full pixel maps, `16:9 → 9:16` rules, `rembg u2netp` protocol & rim-light tables: **[cropping_framing_masking_guide.md](./references/cropping_framing_masking_guide.md)**
+1. `Center-Axis Vertical Portrait` · 2. `Aspect-Preserving Cover Crop (fit_cover)` · 3. `Extreme Macro Eye Crop` · 4. `1:1 Sky Double-Exposure Band` · 5. `Full-Body Flush-Bottom Anchor` · 6. `Full-Scene Limb-Safe Preserve` · 7. `Rule-of-Thirds Upper Power-Line` · 8. `Over-the-Shoulder / Back-View Horizon` · 9. `Triptych 1:1 Vertical Slice` · 10. `Diagonal Ribbon Slice (±28°)` · 11. `3D-Perspective Floating Slab` · 12. `Corner-Watermark Trim (trim_br=0.15)`
 
-1. `Center-Axis Vertical Portrait` (`eyes y=480..670`, `10–15%` headroom)
-2. `Aspect-Preserving Cover Crop (fit_cover)` (never raw-stretch!)
-3. `Extreme Macro Eye Crop` (`irises y=720..820`)
-4. `1:1 Sky Double-Exposure Band` (native scale, `irises y=395`, feathered oval)
-5. `Full-Body Flush-Bottom Anchor` (`bottom_y=H`, zero floating torsos)
-6. `Full-Scene Limb-Safe Preserve` (retire `C07`/`C12`-type bad cutouts)
-7. `Rule-of-Thirds Upper Power-Line` (`y=560..640` / CTA `1280..1460`)
-8. `Over-the-Shoulder / Back-View Horizon` (sky `y=0..680`)
-9. `Triptych / 3-Slice Vertical 1:1 Strip`
-10. `Diagonal Ribbon Slice (±28°)` (keep eyes inside band)
-11. `3D-Perspective Floating Slab Frame` (`4px` metallic border, zero white Polaroids)
-12. `Corner-Watermark & Source-Edge Trim` (`trim_br=0.15` on Gemini Web)
+## Multi-Tool AI Orchestration Quick Guide
+Full prompts, login/cap checks & fallback trees: **[ai_pipeline_and_lessons.md](./references/ai_pipeline_and_lessons.md)**
+- **Built-in `image-generator`:** Face-locked hero stills (retry `503` once; stop on `429`).
+- **Gemini Web (`browser` subagent, `Model: "flash"`):** Faceless 2K B-roll text-to-image ONLY (`setInputFiles` blocked on auth hosts); download via `lh3.googleusercontent.com/...=d?authuser=<N>`; apply `trim_br=0.15`; skip garbled AI video text.
+- **ChatGPT Web (`browser` subagent, `Model: "flash"`):** Parallel faceless B-roll fallback; check login & daily Free cap first.
+- **Headless Chrome CDP (`websockets`):** Real `1080×1920` mobile (`540×960 @ DPR 2`) & `1440×900` desktop UI screenshots.
+- **`yt-dlp`:** Fresh track discovery per `CREATIVE_DNA.json` (`visionos` fallback when `403` hits).
+- **`rembg` (`u2netp`):** Fast `4.36 MB` foreground cutouts — visually audit every single cutout before use.
 
 ## Deep References
-- [effects_transitions_encyclopedia.md](./references/effects_transitions_encyclopedia.md) — **38 named effects, VFX & transitions** with exact names, frame timing (`30`/`60 fps`), NLE/AE + CapCut + Python steps, stack combos, and don'ts.
-- [cropping_framing_masking_guide.md](./references/cropping_framing_masking_guide.md) — **12 cropping & framing styles**, `9:16` platform safe-zone map, `16:9 → 9:16` rules, `rembg` cutout QA, rim-light tables & glyph safety.
-- [vfx_numpy_cookbook.md](./references/vfx_numpy_cookbook.md) — Complete verified Python/OpenCV/NumPy/FFmpeg implementations of every VFX, cropping, logo-keying, audio-envelope, and QA function.
-- [ai_pipeline_and_lessons.md](./references/ai_pipeline_and_lessons.md) — Exact ChatGPT/Gemini/`image-generator`/CDP/`yt-dlp` workflows + complete chronological error/fix log from production testing.
-- [80_plus_video_catalog.md](./references/80_plus_video_catalog.md) — Full indexed catalog of **117 real VFX/editing videos** across 10 categories with top-10 verified descriptions and takeaways.
+- [creative_variety_engine.md](./references/creative_variety_engine.md) — **Mandatory `CREATIVE_DNA.json`**, 8 audio worlds, 8 color worlds, 6 archetypes, 6 typography modes, alive-motion rules & topic-specific metaphor map.
+- [effects_transitions_encyclopedia.md](./references/effects_transitions_encyclopedia.md) — **48 named VFX & transitions** with NLE/AE/CapCut/Resolve/Python steps, frame timing, combos & mistakes.
+- [cropping_framing_masking_guide.md](./references/cropping_framing_masking_guide.md) — **12 cropping styles**, `9:16` safe-zone pixel map, cutout QA & rim-light tables.
+- [vfx_numpy_cookbook.md](./references/vfx_numpy_cookbook.md) — Verified Python/OpenCV/NumPy/FFmpeg engine code (diagonal + organic non-diagonal + 8-palette grader + 2.5D depth dolly).
+- [ai_pipeline_and_lessons.md](./references/ai_pipeline_and_lessons.md) — Exact ChatGPT/Gemini/`image-generator`/CDP/`yt-dlp` workflows + production post-mortem.
+- [80_plus_video_catalog.md](./references/80_plus_video_catalog.md) — **117 real YouTube VFX/editing videos** indexed across 10 disciplines.
